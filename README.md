@@ -9,6 +9,10 @@ This repository contains the starter code for the project in [**IBM-CD0285EN-Ski
 
 devops-capstone-project
 
+## Project Description
+
+The aim of this project is to develop an account microservice to keep track of customers on an e-commerce website. The microservice will have a well-formed REST API that other microservices can call
+
 ## Usage
 
 You should use this template to start your DevOps Capstone project. It contains all of the code that you will need to get started.
