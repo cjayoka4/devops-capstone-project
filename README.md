@@ -9,6 +9,8 @@ This repository contains the starter code for the project in [**IBM-CD0285EN-Ski
 
 devops-capstone-project
 
+![Build Status](https://github.com/cjayoka4/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 ## Project Description
 
 The aim of this project is to develop an account microservice to keep track of customers on an e-commerce website. The microservice will have a well-formed REST API that other microservices can call
