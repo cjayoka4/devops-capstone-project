@@ -150,7 +150,7 @@ class TestAccountService(TestCase):
             content_type="application/json"
         )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        
+       
         # update the account
         new_account = response.get_json()
         new_account["name"] = "unknown"
@@ -166,4 +166,18 @@ class TestAccountService(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         data = response.get_json()
         self.assertEqual(len(data), 7)
+
+    def test_delete_account(self):
+        """It should Delete an Account"""
+        accounts = self._create_accounts(7)
+        account_count = len(Account.all())
+        test_account = accounts[0]
+        response = self.client.delete(f"{BASE_URL}/{test_account.id}")
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(len(response.data), 0)
+        # make sure they are deleted
+        response = self.client.get(f"{BASE_URL}/{test_account.id}")
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        new_count = len(Account.all())
+        self.assertEqual(new_count, account_count - 1)
         
